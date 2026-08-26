@@ -50,7 +50,7 @@ ls(char *path)
     break;
 
   case T_DIR:
-    if(strlen(path) + 1 + DIRSIZ + 1 > sizeof buf){
+    if(strlen(path) + 1 + DIRSIZ + 1 > sizeof buf){ //(path + "/" + filename + "\0") -> should be less than the buffer we are using to print the file
       printf("ls: path too long\n");
       break;
     }
